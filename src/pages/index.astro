@@ -1,11 +1,200 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<main class="mx-auto max-w-xl px-6 py-10 md:py-16 font-mono text-sm leading-relaxed text-zinc-300">
+		<!-- Header -->
+		<div class="mb-6 sm:mb-12 flex items-center justify-between gap-x-4">
+			<div class="flex items-center gap-x-3.5">
+				<img src="/server-icon.png" alt="" width="56" height="56" class="shrink-0 image-rendering-pixelated w-14 h-14" />
+				<div class="flex flex-col justify-center gap-y-1.5 min-h-[56px]">
+					<h1 class="m-0 text-base font-semibold tracking-wide text-white leading-none">Didaskalia</h1>
+					<p id="mc-status" class="m-0 text-xs text-zinc-500 leading-none">cargando...</p>
+				</div>
+			</div>
+			<button id="copy-domain" class="group flex items-center justify-center gap-x-2 rounded-full border border-zinc-800 bg-zinc-950/60 p-2 sm:px-3 sm:py-1.5 text-xs font-medium text-zinc-400 backdrop-blur-sm transition-all duration-200 hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-600 active:scale-[0.97] cursor-pointer" data-domain="survival.didaskalia.qzz.io">
+				<svg id="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-3.5 h-3.5 text-zinc-500 transition-colors group-hover:text-zinc-300">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5A3.375 3.375 0 0 0 6.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0 0 15 2.25h-1.5a2.251 2.251 0 0 0-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 0 0-9-9Z" />
+				</svg>
+				<svg id="check-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-3.5 h-3.5 text-emerald-500 hidden">
+					<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+				</svg>
+				<span id="copy-text" class="hidden sm:inline">copiar dominio</span>
+			</button>
+		</div>
+
+		<!-- Conexión -->
+		<section class="mb-10">
+			<h2 class="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-600">Conexión</h2>
+			<div class="space-y-2 border-l border-zinc-800 pl-4">
+				<p><span class="text-zinc-500">Java</span> &mdash; survival.didaskalia.qzz.io</p>
+				<p><span class="text-zinc-500">Bedrock</span> &mdash; survival.didaskalia.qzz.io (puerto 19132)</p>
+				<p class="text-zinc-600">Múltiples versiones soportadas</p>
+			</div>
+		</section>
+
+		<!-- Comandos -->
+		<section class="mb-10">
+			<h2 class="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-600">Comandos</h2>
+
+			<div class="space-y-6 border-l border-zinc-800 pl-4">
+				<!-- Economia -->
+				<div>
+					<h3 class="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500">Economia</h3>
+					<table class="w-full">
+						<tbody class="divide-y divide-zinc-800/50">
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/balance</code> <span class="text-zinc-600">/bal</span></td>
+								<td class="py-1.5 text-right text-zinc-500">ver saldo</td>
+							</tr>
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/pay</code> &lt;jugador&gt; &lt;cantidad&gt;</td>
+								<td class="py-1.5 text-right text-zinc-500">transferir dinero</td>
+							</tr>
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/baltop</code></td>
+								<td class="py-1.5 text-right text-zinc-500">ranking de ricos</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Misiones -->
+				<div>
+					<h3 class="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500">Misiones</h3>
+					<table class="w-full">
+						<tbody class="divide-y divide-zinc-800/50">
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/quest</code> <span class="text-zinc-600">/q</span></td>
+								<td class="py-1.5 text-right text-zinc-500">ver tareas disponibles</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Mercado -->
+				<div>
+					<h3 class="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500">Mercado</h3>
+					<table class="w-full">
+						<tbody class="divide-y divide-zinc-800/50">
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/ah</code></td>
+								<td class="py-1.5 text-right text-zinc-500">abrir el mercado</td>
+							</tr>
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/ah sell</code> &lt;precio&gt;</td>
+								<td class="py-1.5 text-right text-zinc-500">vender item en mano</td>
+							</tr>
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/ah expired</code></td>
+								<td class="py-1.5 text-right text-zinc-500">recoger no vendidos</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Skins -->
+				<div>
+					<h3 class="mb-2 text-xs font-medium uppercase tracking-wide text-zinc-500">Skins</h3>
+					<table class="w-full">
+						<tbody class="divide-y divide-zinc-800/50">
+							<tr>
+								<td class="py-1.5 pr-4 text-zinc-400"><code>/skin set</code> &lt;nombre&gt;</td>
+								<td class="py-1.5 text-right text-zinc-500">cambiar tu skin</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<!-- Notas -->
+		<section class="mb-10">
+			<h2 class="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-600">Notas</h2>
+			<ul class="space-y-2 border-l border-zinc-800 pl-7 text-zinc-500">
+				<li>Use una contraseña segura y no la pierda</li>
+				<li>Al morir, los items quedan en una tumba en el lugar</li>
+				<li>Chat de voz por proximidad disponible con Simple Voice Chat</li>
+			</ul>
+		</section>
+
+		<!-- Discord -->
+		<section class="mb-16">
+			<h2 class="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-600">Discord</h2>
+			<div class="border-l border-zinc-800 pl-4">
+				<p class="mt-1 text-zinc-600">Solicita acceso al servidor de Minecraft en</p>
+				<a
+					href="https://discord.gg/nVwxk8WMh8"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-zinc-400"
+				>
+					discord.gg/nVwxk8WMh8
+				</a>
+			</div>
+		</section>
+
+		<footer class="border-t border-zinc-800 pt-6 text-xs text-zinc-700">
+			Didaskalia &middot; creado por <a href="https://github.com/meyer-pidiache" target="_blank" rel="noopener noreferrer" class="text-zinc-500 underline decoration-zinc-800 underline-offset-2 transition-colors hover:text-zinc-300 hover:decoration-zinc-600">Meyer Pidiache</a>
+		</footer>
+	</main>
+
+	<script>
+		// Player count
+		fetch('https://api.mcsrvstat.us/3/survival.didaskalia.qzz.io')
+			.then((r) => r.json())
+			.then((d) => {
+				const el = document.getElementById('mc-status');
+				if (d.online) {
+					// Use 0 if players object or online players count is missing/not a number
+					const online = d.players && typeof d.players.online === 'number' ? d.players.online : 0;
+					const max = d.players && typeof d.players.max === 'number' ? d.players.max : 20;
+					el.textContent = online + '/' + max + ' jugadores en línea';
+				} else {
+					el.textContent = 'servidor offline';
+				}
+			})
+			.catch(() => {
+				document.getElementById('mc-status').textContent = 'error al conectar';
+			});
+
+		// Copy domain
+		const btn = document.getElementById('copy-domain');
+		if (btn) {
+			const copyIcon = document.getElementById('copy-icon');
+			const checkIcon = document.getElementById('check-icon');
+			const copyText = document.getElementById('copy-text');
+
+			btn.addEventListener('click', () => {
+				navigator.clipboard.writeText(btn.dataset.domain).then(() => {
+					// Visual feedback for successful copy
+					copyIcon.classList.add('hidden');
+					checkIcon.classList.remove('hidden');
+					copyText.textContent = '¡copiado!';
+					btn.classList.add('border-emerald-800', 'bg-emerald-950/20', 'text-emerald-400');
+					btn.classList.remove('border-zinc-800', 'bg-zinc-950/60', 'text-zinc-400', 'hover:border-zinc-700', 'hover:bg-zinc-900', 'hover:text-zinc-200');
+
+					setTimeout(() => {
+						copyIcon.classList.remove('hidden');
+						checkIcon.classList.add('hidden');
+						copyText.textContent = 'copiar dominio';
+						btn.classList.remove('border-emerald-800', 'bg-emerald-950/20', 'text-emerald-400');
+						btn.classList.add('border-zinc-800', 'bg-zinc-950/60', 'text-zinc-400', 'hover:border-zinc-700', 'hover:bg-zinc-900', 'hover:text-zinc-200');
+					}, 2000);
+				});
+			});
+		}
+	</script>
 </Layout>
+
+<style is:global>
+	.image-rendering-pixelated {
+		image-rendering: pixelated;
+		image-rendering: crisp-edges;
+	}
+	code {
+		font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+		font-size: 0.8125rem;
+	}
+</style>
